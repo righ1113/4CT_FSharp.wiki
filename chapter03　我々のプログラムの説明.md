@@ -3,34 +3,10 @@
 <br />
 <br />
 
-# ver0_src
-* C言語のソースから愚直にHaskellに移植したもの。  
-* 未完成のままver1_srcに移行する。
-
-<br />
-<br />
-<br />
-
-# ver1_src
-* 破壊的代入をやめて`Lens`を使う。  
-* かなり強引にrules7HS.txt, unavoidableHS.txtを読み込んでいる。  
-* これも未完成のままver2srcに移行する。
-
-<br />
-<br />
-<br />
-
-# ver2src
-* stackでおこなう。  
-* これも未完成のままver3srcに移行する。
-
-<br />
-<br />
-<br />
-
-# ver3src
-* miniEgisonを導入する。  
-（現状`match`式を`if`式の代わりにしか使っていない）
+# ver0src
+* C言語版とHaskell版を織り交ぜて書く。  
+* パッケージFSharp.Dataをインストールして、型プロバイダを使う。  
+* パッケージFSharpPlusをインストールして、Lensを使う。  
 
 <br />
 <br />
@@ -38,29 +14,23 @@
 
 # Tips
 ## Lens
-`Lens`とは、タプルやリストやレコードに対しgetterやsetterを提供するものである。  
-* 参考記事（新しいタブで開いてください）  
-<a href="http://myuon-myon.hatenablog.com/entry/20121228/1356708483" target="_blank">Lensで行こう！ - Just $ A sandbox</a>  
-<a href="http://fumieval.hatenablog.com/entry/2014/02/01/222350" target="_blank">Lensを使うぜ！ - モナドとわたしとコモナド</a>  
+Lensとは、タプルやリストやレコードに対しgetterやsetterを提供するものである。  
+ver0srcでは、タプルに対してLensを使って、リストではなく配列を使うようにする。  
+
+<br />
+<br />
 
 ## 大域脱出
 C言語は`return`文を使って、どこでも大域脱出できる。  
+* ver0srcでは`if`の入れ子と`match`で対応する。  
 
-* ver0_srcでは`MaybeT`で実現していた。  
-* ver1_srcではアルゴリズムを工夫して、大域脱出を使わないようにした。  
-以下の関数を使用した。  
-```haskell
--- 参考記事：https://mkotha.hatenadiary.org/entry/20110430/1304122048
-myLoop :: (accT -> a -> (accT -> b) -> b) -> (accT -> b) -> accT -> [a] -> b
-myLoop _ g acc []     = g acc
-myLoop f g acc (x:xs) = f acc x $ \acc' -> myLoop f g acc' xs
-```
+<br />
+<br />
 
-* ver2srcで改良した。  
-```haskell
-foldlCont :: (b -> a -> ContT r m b) -> b -> [a] -> ContT r m b
-foldlCont = foldlM
-```
+## `break`と`continue`
+F#には`break`や`continue`がない。以下を参考にした。  
+* 参考記事（新しいタブで開いてください）  
+<a href="https://qiita.com/vain0x/items/ddef84e3959dffe6a88d" target="_blank">break可能なループを書こう - 関数型プログラミングのテクニック - Qiita</a>  
 
 <br />
 <br />

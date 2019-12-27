@@ -9,6 +9,12 @@
 * パッケージFSharpPlusをインストールして、Lensを使う。  
 
 <br />
+
+# ver1src
+* ver0srcをベースに、C#を加える。  
+* Visual Studioで動かす事を想定している。  
+
+<br />
 <br />
 <br />
 
@@ -21,8 +27,9 @@ Lensとは、タプルやリストやレコードに対しgetterやsetterを提�
 <br />
 
 ## 大域脱出
-C言語は`return`文を使って、どこでも大域脱出できる。  
+C言語は`return`を使って、どこでも大域脱出できる。  
 * ver0srcでは`if`の入れ子と`match`で対応する。  
+* ver1srcでは、C#には`return`があるので、それで対応する。  
 
 <br />
 <br />
@@ -31,6 +38,7 @@ C言語は`return`文を使って、どこでも大域脱出できる。
 F#には`break`や`continue`がない。以下を参考にした。  
 * 参考記事（新しいタブで開いてください）  
 <a href="https://qiita.com/vain0x/items/ddef84e3959dffe6a88d" target="_blank">break可能なループを書こう - 関数型プログラミングのテクニック - Qiita</a>  
+* ver1srcでは、C#には`break`や`continue`があるので、それで対応する。  
 
 <br />
 <br />

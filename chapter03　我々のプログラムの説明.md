@@ -12,7 +12,6 @@
 
 # ver1src
 * ver0srcをベースに、C#を加える。  
-* Visual Studioで動かす事を想定している。  
 
 <br />
 <br />
